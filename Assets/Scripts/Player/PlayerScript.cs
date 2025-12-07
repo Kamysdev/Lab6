@@ -3,13 +3,19 @@ using UnityEngine;
 public class PlayerScript : MonoBehaviour
 {
     public WeaponSelector weaponSelector;
+    public WeaponScript weaponScript;
     public int numberOfWeapons = 4;
+
+    private void Start()
+    {
+        weaponScript.setWeapon(weaponSelector.getSelectedWeapon());
+    }
 
     private void Update()
     {
         float mouseWheelDelta = Input.GetAxisRaw("Mouse ScrollWheel");
-        if (mouseWheelDelta > 0) weaponSelector.SelectNextWeapon();
-        if (mouseWheelDelta < 0) weaponSelector.SelectPrevWeapon();
+        if (mouseWheelDelta > 0) weaponScript.setWeapon(weaponSelector.selectNextWeapon());
+        if (mouseWheelDelta < 0) weaponScript.setWeapon(weaponSelector.selectPrevWeapon());
     }
 
     private void OnGUI()
@@ -25,7 +31,17 @@ public class PlayerScript : MonoBehaviour
 
                 if (!(k > 0 && k <= numberOfWeapons)) return;
             }
-            weaponSelector.SelectWEaponByIndex(k - 2);
+            weaponScript.setWeapon(weaponSelector.selectWeaponByIndex(k - 1));
+        }
+
+        if (e.type == EventType.MouseDown)
+        {
+            weaponScript.fireStart();
+        }
+
+        if (e.type == EventType.MouseUp)
+        {
+            weaponScript.fireEnd();
         }
     }
 }

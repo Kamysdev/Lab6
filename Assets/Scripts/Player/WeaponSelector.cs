@@ -20,6 +20,26 @@ public class WeaponSelector : MonoBehaviour
         SetWeaponActive();
     }
 
+    public Cweapon selectNextWeapon()
+    {
+        foreach (Transform child in weaponHolder)
+        {
+            child.gameObject.SetActive(false);
+        }
+
+        selectedWeaponIndex++;
+
+        if (selectedWeaponIndex > weaponHolder.childCount - 1) selectedWeaponIndex = 0;
+
+        weaponHolder.GetChild(selectedWeaponIndex).gameObject.SetActive(true);
+        return weaponHolder.GetChild(selectedWeaponIndex).gameObject.GetComponent<Cweapon>();
+    }
+
+    public Cweapon getSelectedWeapon()
+    {
+        return weaponHolder.GetChild(selectedWeaponIndex).gameObject.GetComponent<Cweapon>();
+    }
+
     public void SelectPrevWeapon()
     {
         SetWeaponFalse();
@@ -28,6 +48,21 @@ public class WeaponSelector : MonoBehaviour
         if (selectedWeaponIndex < 0) selectedWeaponIndex = weaponHolder.childCount - 1;
 
         SetWeaponActive();
+    }
+
+    public Cweapon selectPrevWeapon()
+    {
+        foreach (Transform child in weaponHolder)
+        {
+            child.gameObject.SetActive(false);
+        }
+
+        selectedWeaponIndex--;
+
+        if (selectedWeaponIndex < 0) selectedWeaponIndex = weaponHolder.childCount - 1;
+
+        weaponHolder.GetChild(selectedWeaponIndex).gameObject.SetActive(true);
+        return weaponHolder.GetChild(selectedWeaponIndex).gameObject.GetComponent<Cweapon>();
     }
 
     public void SelectWEaponByIndex(int index)
@@ -39,6 +74,23 @@ public class WeaponSelector : MonoBehaviour
             selectedWeaponIndex = index;
             SetWeaponActive();
         }
+    }
+
+    public Cweapon selectWeaponByIndex(int index)
+    {
+        foreach (Transform child in weaponHolder)
+        {
+            child.gameObject.SetActive(false);
+        }
+
+        if (index > -1 && index < weaponHolder.childCount)
+        {
+            selectedWeaponIndex = index;
+            weaponHolder.GetChild(selectedWeaponIndex).gameObject.SetActive(true);
+            return weaponHolder.GetChild(selectedWeaponIndex).gameObject.GetComponent<Cweapon>();
+        }
+
+        return null;
     }
 
     private void SetWeaponFalse()
